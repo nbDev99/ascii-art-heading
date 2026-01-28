@@ -1,0 +1,170 @@
+/* ASCII Art Heading Plugin Styles */
+
+/* Main container */
+.ascii-art-heading-container {
+  margin: 1em 0;
+  padding: 0.5em;
+  overflow-x: auto;
+}
+
+/* ASCII art output */
+.ascii-art-heading-output {
+  font-family: "Fira Code", "Consolas", "Monaco", "Courier New", monospace;
+  font-size: 0.7em;
+  line-height: 1.1;
+  white-space: pre;
+  margin: 0;
+  padding: 0.5em;
+  background-color: transparent;
+  border: none;
+  overflow-x: auto;
+}
+
+/* Dark theme compatibility */
+.theme-dark .ascii-art-heading-output {
+  color: var(--text-normal);
+}
+
+/* Light theme compatibility */
+.theme-light .ascii-art-heading-output {
+  color: var(--text-normal);
+}
+
+/* Alignment classes */
+.ascii-art-align-left {
+  text-align: left;
+}
+
+.ascii-art-align-left .ascii-art-heading-output {
+  display: inline-block;
+  text-align: left;
+}
+
+.ascii-art-align-center {
+  text-align: center;
+}
+
+.ascii-art-align-center .ascii-art-heading-output {
+  display: inline-block;
+  text-align: left;
+}
+
+.ascii-art-align-right {
+  text-align: right;
+}
+
+.ascii-art-align-right .ascii-art-heading-output {
+  display: inline-block;
+  text-align: left;
+}
+
+/* Font label */
+.ascii-art-heading-font-label {
+  display: block;
+  margin-top: 0.5em;
+  font-size: 0.75em;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Warning message */
+.ascii-art-heading-warning {
+  display: block;
+  margin-top: 0.5em;
+  font-size: 0.75em;
+  color: var(--text-warning);
+}
+
+/* Error state */
+.ascii-art-heading-error {
+  padding: 1em;
+  border: 1px solid var(--background-modifier-error);
+  border-radius: 4px;
+  background-color: var(--background-modifier-error-rgb);
+}
+
+.ascii-art-heading-error p {
+  margin: 0 0 0.5em 0;
+  color: var(--text-error);
+  font-weight: 500;
+}
+
+.ascii-art-heading-example {
+  font-size: 0.85em;
+  background-color: var(--background-secondary);
+  padding: 0.5em;
+  border-radius: 4px;
+  margin: 0;
+}
+
+/* Settings preview */
+.ascii-art-heading-preview-container {
+  margin-top: 1em;
+  padding: 1em;
+  background-color: var(--background-secondary);
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.ascii-art-heading-preview {
+  font-family: "Fira Code", "Consolas", "Monaco", "Courier New", monospace;
+  font-size: 0.7em;
+  line-height: 1.1;
+  white-space: pre;
+  margin: 0;
+  color: var(--text-normal);
+}
+
+/* Settings page header */
+.ascii-art-heading-settings-header {
+  margin-bottom: 1.5em;
+  padding: 0.5em;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.ascii-art-heading-settings-title {
+  font-family: "Fira Code", "Consolas", "Monaco", "Courier New", monospace;
+  font-size: 0.5em;
+  line-height: 1.1;
+  white-space: pre;
+  margin: 0;
+  display: inline-block;
+  text-align: left;
+  color: var(--text-accent);
+}
+
+/* Settings divider */
+.ascii-art-heading-divider {
+  margin: 2em 0;
+  border: none;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+/* Support section */
+.ascii-art-heading-support {
+  text-align: center;
+  padding: 1em 0;
+}
+
+.ascii-art-heading-support-text {
+  margin-bottom: 1em;
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+
+.ascii-art-heading-coffee-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.ascii-art-heading-coffee-img {
+  height: 40px;
+  width: auto;
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+}
+
+.ascii-art-heading-coffee-link:hover .ascii-art-heading-coffee-img {
+  transform: scale(1.05);
+}

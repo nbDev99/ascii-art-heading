@@ -1,0 +1,30 @@
+{
+  "name": "ascii-art-heading",
+  "version": "1.0.0",
+  "description": "Render ASCII art headings from code blocks using FIGlet fonts",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production"
+  },
+  "keywords": [
+    "plugin",
+    "ascii-art",
+    "figlet",
+    "heading",
+    "markdown"
+  ],
+  "author": "Michael Frampton",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/figlet": "^1.5.8",
+    "@types/node": "^20.11.0",
+    "builtin-modules": "^3.3.0",
+    "esbuild": "^0.20.0",
+    "obsidian": "^1.5.7",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "figlet": "^1.7.0"
+  }
+}
