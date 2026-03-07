@@ -4,30 +4,32 @@
 .ascii-art-heading-container {
   margin: 1em 0;
   padding: 0.5em;
-  overflow-x: auto;
+  overflow-x: var(--ascii-art-overflow, auto);
 }
 
 /* ASCII art output */
 .ascii-art-heading-output {
   font-family: "Fira Code", "Consolas", "Monaco", "Courier New", monospace;
-  font-size: 0.7em;
+  font-size: var(--ascii-art-font-size, 0.7em);
   line-height: 1.1;
-  white-space: pre;
+  white-space: var(--ascii-art-white-space, pre);
   margin: 0;
   padding: 0.5em;
   background-color: transparent;
   border: none;
-  overflow-x: auto;
+  overflow-x: var(--ascii-art-overflow, auto);
+  color: var(--ascii-art-colour, var(--text-normal));
 }
 
-/* Dark theme compatibility */
-.theme-dark .ascii-art-heading-output {
-  color: var(--text-normal);
-}
-
-/* Light theme compatibility */
-.theme-light .ascii-art-heading-output {
-  color: var(--text-normal);
+/* Full width mode - break out of readable line width */
+body.ascii-art-full-width .ascii-art-heading-container {
+  width: 100vw !important;
+  max-width: none !important;
+  margin-left: calc(-50vw + 50%) !important;
+  margin-right: calc(-50vw + 50%) !important;
+  padding-left: 2em !important;
+  padding-right: 2em !important;
+  box-sizing: border-box !important;
 }
 
 /* Alignment classes */

@@ -186,7 +186,7 @@ export class AsciiArtHeadingSettingTab extends PluginSettingTab {
       });
 
     // Font preview section
-    containerEl.createEl("h3", { text: "Font Preview" });
+    new Setting(containerEl).setName("Font preview").setHeading();
 
     const previewContainer = containerEl.createDiv({
       cls: "ascii-art-heading-preview-container",

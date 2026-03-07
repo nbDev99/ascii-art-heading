@@ -21,7 +21,6 @@ interface ParsedCodeBlock {
 
 export default class AsciiArtHeadingPlugin extends Plugin {
   settings: AsciiArtHeadingSettings = DEFAULT_SETTINGS;
-  private styleEl: HTMLStyleElement | null = null;
 
   async onload(): Promise<void> {
     await this.loadSettings();
@@ -40,11 +39,12 @@ export default class AsciiArtHeadingPlugin extends Plugin {
   }
 
   onunload(): void {
-    // Remove dynamic styles
-    if (this.styleEl) {
-      this.styleEl.remove();
-      this.styleEl = null;
-    }
+    // Clean up CSS custom properties
+    document.documentElement.style.removeProperty("--ascii-art-font-size");
+    document.documentElement.style.removeProperty("--ascii-art-overflow");
+    document.documentElement.style.removeProperty("--ascii-art-white-space");
+    document.documentElement.style.removeProperty("--ascii-art-colour");
+    document.body.classList.remove("ascii-art-full-width");
   }
 
   async loadSettings(): Promise<void> {
@@ -77,52 +77,19 @@ export default class AsciiArtHeadingPlugin extends Plugin {
   }
 
   /**
-   * Update dynamic CSS based on settings
+   * Update CSS custom properties based on settings
    */
   updateStyles(): void {
-    // Remove existing style element
-    if (this.styleEl) {
-      this.styleEl.remove();
-    }
-
-    // Create new style element
-    this.styleEl = document.createElement("style");
-    this.styleEl.id = "ascii-art-heading-dynamic-styles";
-
     const fontSize = FONT_SIZE_OPTIONS[this.settings.fontSize].value;
     const overflow = this.settings.horizontalScroll ? "auto" : "visible";
     const whiteSpace = this.settings.horizontalScroll ? "pre" : "pre-wrap";
     const colour = this.getColourValue();
 
-    let css = `
-      .ascii-art-heading-output {
-        font-size: ${fontSize} !important;
-        overflow-x: ${overflow} !important;
-        white-space: ${whiteSpace} !important;
-        color: ${colour};
-      }
-      .ascii-art-heading-container {
-        overflow-x: ${overflow} !important;
-      }
-    `;
-
-    // Full width mode - break out of readable line width
-    if (this.settings.fullWidth) {
-      css += `
-        .ascii-art-heading-container {
-          width: 100vw !important;
-          max-width: none !important;
-          margin-left: calc(-50vw + 50%) !important;
-          margin-right: calc(-50vw + 50%) !important;
-          padding-left: 2em !important;
-          padding-right: 2em !important;
-          box-sizing: border-box !important;
-        }
-      `;
-    }
-
-    this.styleEl.textContent = css;
-    document.head.appendChild(this.styleEl);
+    document.documentElement.style.setProperty("--ascii-art-font-size", fontSize);
+    document.documentElement.style.setProperty("--ascii-art-overflow", overflow);
+    document.documentElement.style.setProperty("--ascii-art-white-space", whiteSpace);
+    document.documentElement.style.setProperty("--ascii-art-colour", colour);
+    document.body.classList.toggle("ascii-art-full-width", this.settings.fullWidth);
   }
 
   /**
@@ -206,7 +173,7 @@ export default class AsciiArtHeadingPlugin extends Plugin {
         text: "Error: 'title' parameter is required",
       });
       errorEl.createEl("pre", {
-        text: 'Example:\ntitle: HELLO\nfont: Banner\ncolour: #ff5500',
+        text: 'Example:\ntitle: Hello\nfont: Banner\ncolour: #ff5500',
         cls: "ascii-art-heading-example",
       });
       return;
