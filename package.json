@@ -1,6 +1,6 @@
 {
   "name": "ascii-art-heading",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Render ASCII art headings from code blocks using FIGlet fonts",
   "main": "main.js",
   "scripts": {

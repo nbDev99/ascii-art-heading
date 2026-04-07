@@ -1,7 +1,7 @@
 {
   "id": "ascii-art-heading",
   "name": "ASCII Art Heading",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.5.0",
   "description": "Render ASCII art headings from code blocks using FIGlet fonts.",
   "author": "Michael Frampton",
